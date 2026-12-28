@@ -1,0 +1,27 @@
+:root { color-scheme: light dark; --bg: #faf6f1; --card: #fff; --ink: #221a15; --soft: #5b4d44; --line: #e3d8cd; --tool: #9a3a1a; --on: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #171210; --card: #211a17; --ink: #f5ede7; --soft: #cbbcb1; --line: #40342d; --tool: #f0a184; --on: #221a15; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Georgia, "Times New Roman", serif; }
+main { max-width: 680px; margin: 0 auto; padding: 28px 18px 60px; }
+h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 10px; }
+h2 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 8px; }
+h3 { font-size: 1rem; margin: 16px 0 4px; }
+article, section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 20px 0; overflow-wrap: anywhere; }
+ul { margin: 0; padding-left: 20px; }
+.pre { white-space: pre-line; }
+.small { font-size: .9rem; color: var(--soft); }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; font-size: .9rem; }
+.tags span { border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; }
+.tags .left { border-color: var(--tool); color: var(--tool); }
+.price { font-size: 1.35rem; font-weight: bold; }
+.price span { font-size: 1rem; font-weight: normal; color: var(--soft); }
+summary { cursor: pointer; font-weight: bold; color: var(--tool); padding: 10px 0; }
+label { display: block; margin: 12px 0; }
+input, textarea { display: block; width: 100%; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: 8px; padding: 10px 12px; margin-top: 4px; }
+button, .ways a { font: inherit; font-weight: bold; cursor: pointer; border: 1px solid var(--tool); border-radius: 8px; padding: 10px 16px; background: var(--tool); color: var(--on); text-decoration: none; display: inline-block; }
+.ways { display: flex; flex-wrap: wrap; gap: 10px; }
+.ways button, #sms { background: transparent; color: var(--tool); }
+dialog { width: min(560px, calc(100% - 24px)); border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); padding: 20px; }
+dialog::backdrop { background: rgba(0, 0, 0, .5); }
+:focus-visible { outline: 3px solid var(--tool); outline-offset: 2px; }
+[hidden] { display: none; }

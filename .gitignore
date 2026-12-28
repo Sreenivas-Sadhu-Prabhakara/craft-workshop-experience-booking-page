@@ -1,0 +1,10 @@
+# the built binary
+/craft-workshop-experience-booking-page
+/craft-workshop-experience-booking-page.exe
+
+# the booking book holds guests' names and phone numbers: never commit it
+*-data.json
+*-data.json.tmp-*
+
+.tmp/
+.DS_Store

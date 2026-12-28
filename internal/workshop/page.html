@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src '{{.CSSHash}}'; script-src '{{.JSHash}}'; base-uri 'none'; form-action 'none'">
+<title>Classes at {{.Studio}}</title>
+<meta name="description" content="Hands-on craft classes at {{.Studio}}: dates, prices and places left.">
+<style>{{.CSS}}</style>
+</head>
+<body data-phone="{{.Phone}}" data-studio="{{.Studio}}">
+<main>
+<header>
+<h1>{{.Studio}}</h1>
+<p>Choose a class and send a request. You have a place only when the studio writes back to confirm it, so please do not pay before then.</p>
+<p class="small">Places left were counted on {{.AsOf}} and may have changed. Times are local time at the studio.</p>
+</header>
+<p id="none"{{if .Classes}} hidden{{end}}>No classes are open for booking right now.</p>
+{{range .Classes}}<article data-starts="{{.Starts}}">
+<h2>{{.Title}}</h2>
+<p class="tags">{{if .Craft}}<span>{{.Craft}}</span>{{end}}<span>{{.Level}}</span><span class="left{{if .Full}} full{{end}}">{{if .Full}}Full: join the waitlist{{else}}{{.Left}}{{end}}</span></p>
+{{if .About}}<p class="pre">{{.About}}</p>{{end}}
+<h3>{{if gt (len .Dates) 1}}One booking covers all {{len .Dates}} sessions{{else}}When{{end}}</h3>
+<ul>{{range .Dates}}<li>{{.}}</li>{{end}}</ul>
+<p><strong>Where:</strong> {{.Venue}}</p>
+{{if .Includes}}<p class="pre"><strong>Included:</strong> {{.Includes}}</p>{{end}}
+<p class="price">{{.Price}} <span>per person{{if .Deposit}}, with a deposit of {{.Deposit}} per person to hold the place{{end}}</span></p>
+<details>
+<summary>{{if .Full}}Join the waitlist{{else}}Ask for a place{{end}}</summary>
+<form data-class="{{.Title}} [{{.ID}}]" data-first="{{index .Dates 0}}">
+<label>Your name <input name="name" type="text" maxlength="100" autocomplete="name" required></label>
+<label>Phone number, with country code <input name="phone" type="tel" maxlength="24" autocomplete="tel" placeholder="+" required></label>
+<label>How many people <input name="places" type="number" min="1" max="{{.Most}}" value="1" required></label>
+<label>Anything the studio should know <input name="note" type="text" maxlength="200"></label>
+<button type="submit">Write my request</button>
+</form>
+</details>
+</article>
+{{end}}
+{{if .Policy}}<section><h2>Deposits and changes</h2><p class="pre">{{.Policy}}</p></section>{{end}}
+</main>
+<dialog id="out" aria-labelledby="outh">
+<h2 id="outh">Your request is ready, but not sent yet</h2>
+<p>Send it to the studio in one of these ways. Your places are not booked until the studio replies.</p>
+<textarea readonly rows="7" aria-label="Your request"></textarea>
+<p class="ways"><a id="wa" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a><a id="sms">Send as a text message</a><button type="button" id="copy">Copy the text</button><button type="button" id="close">Close</button></p>
+<p class="small" id="copied" role="status"></p>
+</dialog>
+<script>{{.JS}}</script>
+</body>
+</html>

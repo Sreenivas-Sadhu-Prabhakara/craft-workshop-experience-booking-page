@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Craft Workshop &amp; Experience Booking Page · Open MSME</title>
+<meta name="description" content="A free booking book for craft studios that run paid workshops: prices each place from its materials, caps every class, asks for a UPI or GCash deposit, and keeps the roster, moves and waitlist on your own computer.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Craft Workshop Booking <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Craft · India and the Philippines</p>
+    <h1>Workshop and experience bookings for craft studios</h1>
+    <p class="lede">Pottery, block-print, weaving, bamboo and jewellery classes are good income, until they are run over chat messages. Two classes land on the same afternoon, a ninth guest turns up for eight wheels, nobody paid a deposit, and the clay cost more than the ticket. This keeps one honest book of it all on your own computer.</p>
+    <div class="who">
+      <span class="pill">Artisans and studios running paid hands-on classes</span>
+      <span class="pill reg">UPI deposit links · GCash numbers · WhatsApp links</span>
+      <span class="pill">One program, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p><strong>Prices a place from its materials.</strong> You list what each guest uses up: a pack's cost, the pack's size, and how much one guest uses. You list what the class costs however few come: the kiln, a helper, your own time. The tool adds each guest's materials, their share of the class costs over the group you plan on, your profit and any tax you type, then rounds up. It shows how many guests it takes to cover the costs, and warns when a class loses money even full.</p>
+    <p><strong>Publishes dated classes.</strong> One sitting or several, with one booking covering every session. Each class has a limit on places and a skill level. A class keeps the price, deposit and costs it was published with, so changing a workshop later never changes what guests already agreed to pay.</p>
+    <p><strong>Never sells a place twice.</strong> Every way of taking a place (a new booking, a bigger party, a move, the waitlist, undoing a cancellation) goes through one check against the limit. Two classes that overlap in time need your yes.</p>
+    <p><strong>Asks for the deposit, and does not pretend it came.</strong> It writes the message and a UPI payment link with a QR code (India), or your GCash number (Philippines), and opens WhatsApp or your text messages, where you press send. A deposit counts only when you record a payment you have seen in your own app, with its reference number. A screenshot from a guest is not proof.</p>
+    <p><strong>Keeps the roster, moves and waitlist.</strong> Waitlist in order, first come first served among parties that fit. Moving a class's date marks every guest as not yet agreed. Cancelling a class or a booking leaves the money visible until you refund it or record that you keep it. Mistakes in payments are reversed with a new entry, never deleted.</p>
+    <p><strong>Makes a booking page.</strong> One HTML file you put on any host. It lists your open classes and turns a guest's choice into a WhatsApp message to you. It books nothing: you paste the request into the tool and decide.</p>
+
+    <h2>Who it's for</h2>
+    <p>Makers and small studios in <strong>India</strong> and the <strong>Philippines</strong> who run paid hands-on experiences for tourists and hobbyists, and who today manage them in chat. For a price that pays you a living wage per hour of making, see the <a href="https://sreenivas-sadhu-prabhakara.github.io/living-wage-craft-pricing-calculator/">Living-Wage Craft Pricing Calculator</a> in the same catalogue.</p>
+
+    <h2>A worked example (made up)</h2>
+    <p>These numbers are invented to show the arithmetic. Use your own.</p>
+    <p>A beginner wheel-pottery class, at most 8 people, planned for 6.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Worked example">
+    <table>
+      <thead><tr><th>Line</th><th>Working</th><th class="num">Per guest</th></tr></thead>
+      <tbody>
+        <tr><td>Clay</td><td>₹450 a 10 kg bag, 1.5 kg each: 450 × 1.5 ÷ 10</td><td class="num">₹67.50</td></tr>
+        <tr><td>Glaze</td><td>₹600 for 500 g, 40 g each</td><td class="num">₹48.00</td></tr>
+        <tr><td>Box to take pots home</td><td>₹35 each</td><td class="num">₹35.00</td></tr>
+        <tr><td>Whole-class costs</td><td>kiln ₹900 + helper ₹600 + your time ₹1,800 = ₹3,300, over 6</td><td class="num">₹550.00</td></tr>
+        <tr><td>Profit</td><td>your figure</td><td class="num">₹300.00</td></tr>
+        <tr><td><strong>Price</strong></td><td>₹1,000.50, rounded up to the next ₹10</td><td class="num"><strong>₹1,010</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Each guest adds ₹1,010 − ₹150.50 materials = ₹859.50 towards the ₹3,300. Three guests lose ₹721.50; four make ₹138; it takes <strong>4</strong> to cover the costs. With a ₹400 deposit, the deposit covers a no-show's materials.</p>
+
+    <h2>The formats it uses</h2>
+    <ul>
+      <li><strong>UPI payment link</strong>: <code>upi://pay?pa=…&amp;pn=…&amp;am=…&amp;cu=INR&amp;tn=…</code>, the parameters of NPCI's UPI linking specification as documented by Google Pay for India. The amount is the deposit still due, to the paisa.</li>
+      <li><strong>WhatsApp link</strong>: <code>https://wa.me/&lt;number&gt;?text=…</code>, the number in international digits without a plus, as WhatsApp's help centre describes.</li>
+      <li><strong>GCash</strong>: the tool shows your GCash number for the guest to send to. It makes no GCash link or QR code.</li>
+    </ul>
+
+    <h2>How to run it</h2>
+    <p>You need Go 1.25 or newer.</p>
+    <pre tabindex="0"><code>go build
+./craft-workshop-experience-booking-page -addr 127.0.0.1:8080 -data ./craft-workshop-experience-booking-page-data.json</code></pre>
+    <p>Open <code>http://127.0.0.1:8080</code>. Everything lives in the one data file. It holds guests' names and phone numbers: anyone who can open the file can read it, so keep it on your own account and back it up.</p>
+
+    <div class="note">
+      <p><strong>It takes no money and sends nothing.</strong> It cannot see your UPI or GCash account. It does not know whether you must charge GST or VAT, at what rate, what your refund terms must say, or what permit or insurance a class needs: any tax figure is the one you type. Check the current rules, or ask your accountant.</p>
+      <p>It runs on one computer. It does not sync between phones or laptops. The booking page shows places left at the moment you saved it; the tool tells you when that copy is out of date.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Craft Workshop Booking · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Craft Workshop Booking <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="title">Workshop bookings</h1>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="classes" aria-pressed="true">Classes</button>
+    <button type="button" data-tab="workshops" aria-pressed="false">Workshops and prices</button>
+    <button type="button" data-tab="page" aria-pressed="false">Booking page</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings</button>
+    <button type="button" data-tab="how" aria-pressed="false">How it works</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <div class="panel" id="panel-classes"></div>
+  <div class="panel" id="panel-workshops" hidden></div>
+  <div class="panel" id="panel-page" hidden></div>
+  <div class="panel" id="panel-settings" hidden></div>
+
+  <div class="panel" id="panel-how" hidden>
+    <section class="card prose">
+      <h2>What this tool does and does not do</h2>
+      <p><strong>It takes no money and sends no messages.</strong> It writes the request and opens WhatsApp or your text messages, where you press send. A deposit goes from the guest's app straight to your account. This tool cannot see your account, so a deposit counts only after you have looked in your own UPI or GCash app and recorded it. A screenshot from the guest is not proof.</p>
+      <h3>Price per person</h3>
+      <p>Materials per person, plus the whole-class costs shared between the group you plan on, plus your profit per person, plus any tax you type in. The total is rounded up to the step you choose. Each material is pack cost × used per person ÷ pack size, rounded up to the next paisa or centavo.</p>
+      <p>A class keeps the price, deposit and costs it was published with. Changing a workshop changes only the classes you publish afterwards. Words such as the title and description change everywhere.</p>
+      <h3>Makes or loses</h3>
+      <p>Each class shows two results. One counts only guests whose deposit is in. The other counts everyone holding a place, and is only a hope. Both assume guests who come pay the rest. Someone marked "did not come" counts for what they paid, less their materials. A deposit you keep after a cancellation is not counted in either.</p>
+      <h3>Places</h3>
+      <p>A place is held from the moment you add the booking, paid or not. When a deposit deadline passes, the tool tells you, but it never gives the place away by itself: the money may be on its way. You extend the deadline or release the place.</p>
+      <h3>Waitlist</h3>
+      <p>First come, first served, among parties small enough for the free places. The tool asks before you let anyone jump ahead. Moving someone up is your click, because you have to write to them.</p>
+      <h3>Changed dates</h3>
+      <p>When you change a class's dates or place, every guest in it is marked as not having agreed yet. You clear that mark guest by guest as they answer.</p>
+      <h3>Two classes at the same time</h3>
+      <p>The tool compares every session with every other class and asks before allowing an overlap. It assumes one teacher and one room, and it does not know about travel or cleaning time between classes.</p>
+      <h3>Tax, refunds and permits</h3>
+      <p>The tool does not know whether you must charge GST or VAT, what your refund terms must say, or what permit or insurance a class needs. Any tax figure is the one you type. Check the current rules or ask your accountant.</p>
+      <h3>Where your data is</h3>
+      <p>In one file on this computer: <code id="data-file"></code>. It holds guests' names, phone numbers and payments. Anyone who can open the file can read it. Copy it somewhere safe to back it up. Run one copy of this tool at a time.</p>
+    </section>
+  </div>
+</main>
+
+<section id="sheet" aria-hidden="true"></section>
+
+<footer class="foot">
+  <div class="wrap"><span>Part of Open MSME. Runs on this computer only.</span></div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
