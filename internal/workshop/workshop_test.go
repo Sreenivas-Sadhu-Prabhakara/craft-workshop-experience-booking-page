@@ -3,6 +3,7 @@ package workshop
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
 	"time"
@@ -540,13 +541,65 @@ func TestRequestComesBackWhole(t *testing.T) {
 	g := setup(t)
 	c := g.class(4, on("2027-01-09")...)
 	q, err := g.b.ReadRequest("Booking request\r\nClass: Pots [C-9] [" + c + "]\nName: Asha Rao\nPhone: +44 7700 900123\nPlaces: 2\nNote: I am left-handed: is that fine?")
-	if err != nil || q != (Request{c, "Asha Rao", "+44 7700 900123", 2, "I am left-handed: is that fine?"}) {
+	if err != nil || q != (Request{c, "Asha Rao", "+44 7700 900123", 2, "I am left-handed: is that fine?", ""}) {
 		t.Errorf("%+v %v", q, err)
 	}
 	for _, bad := range []string{"", "Hi, two places on Saturday?", "Class: Pots [C-1]\nName: Asha", "Class: Pots [C-7]\nName: Asha\nPlaces: 1"} {
 		if _, err := g.b.ReadRequest(bad); err == nil {
 			t.Errorf("%q was read as a request", bad)
 		}
+	}
+}
+
+// Review: a guest who read a copy of the page saved before the class moved asks
+// for the old date. The request still names the class, so it used to be read
+// without a word, and the maker took a deposit for a date the guest never chose.
+func TestRequestFromAnOldPageSaysSo(t *testing.T) {
+	g := setup(t)
+	c := g.class(4, on("2027-01-09")...)
+	req := "Booking request\nClass: Wheel pottery [" + c + "]\nStarts: Sat 9 Jan 2027, 10:00 to 13:00\nName: Asha\nPlaces: 1"
+	if q, err := g.b.ReadRequest(req); err != nil || q.Warning != "" {
+		t.Fatalf("a request for the current date warned: %+v %v", q, err)
+	}
+	g.ok(ChangeRun{ID: c, Sessions: on("2027-01-16"), Venue: "Studio", Cap: 4, Listed: true})
+	q, err := g.b.ReadRequest(req)
+	if err != nil || !strings.Contains(q.Warning, "Sat 9 Jan 2027") || !strings.Contains(q.Warning, "now starts Sat 16 Jan 2027") {
+		t.Errorf("a request for the old date read as current: %+v %v", q, err)
+	}
+}
+
+// Review (trap 20): the same guest typed twice without a phone number became two
+// bookings and held twice the places, with no question asked.
+func TestSameGuestTypedTwiceIsAsked(t *testing.T) {
+	g := setup(t)
+	c := g.class(8, on("2027-01-09")...)
+	g.book(c, "Asha Rao", 2)
+	g.asks("duplicate", AddBooking{RunID: c, Name: "asha  rao.", Places: 2})
+	g.book(c, "asha  rao.", 2, "duplicate")
+	g.book(c, "Ben", 1)
+	if n := g.b.taken(c); n != 5 {
+		t.Errorf("taken %d, want 5", n)
+	}
+}
+
+// Review: with your own price below cost, break-even sits above the planned
+// group, and the planned group dropped out of the "what the class makes" table.
+func TestPlannedGroupIsAlwaysShown(t *testing.T) {
+	f := form(t, pottery)
+	f.OwnPrice, f.Planned = "700", 3 // each guest adds 700 - 150.50 = 549.50; 3300 / 549.50 -> 7
+	p, err := f.Quote(India)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []int
+	for _, o := range p.Outcomes {
+		got = append(got, o.People)
+		if o.People == 3 && o.Result != 3*54950-330000 {
+			t.Errorf("3 guests: %d", o.Result)
+		}
+	}
+	if fmt.Sprint(got) != "[1 3 6 7 8]" {
+		t.Errorf("outcomes for %v, want [1 3 6 7 8]", got)
 	}
 }
 

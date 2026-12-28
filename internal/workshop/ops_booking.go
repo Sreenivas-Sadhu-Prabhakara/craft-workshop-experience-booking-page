@@ -70,12 +70,11 @@ func (o AddBooking) Apply(b *Book, e Env) error {
 	if err != nil {
 		return err
 	}
-	if phone != "" {
-		for _, k := range b.Bookings {
-			if k.RunID == r.ID && k.Phone == phone && k.State != stateCancelled {
-				if err := e.ask("duplicate", "%s (%s) already has %d places in this class with the same phone number. Add another booking?", k.Name, k.ID, k.Places); err != nil {
-					return err
-				}
+	for _, k := range b.Bookings {
+		same := (phone != "" && k.Phone == phone) || fold(k.Name) == fold(name)
+		if k.RunID == r.ID && same && k.State != stateCancelled {
+			if err := e.ask("duplicate", "%s (%s) already has %d places in this class, with the same name or phone number. Add another booking?", k.Name, k.ID, k.Places); err != nil {
+				return err
 			}
 		}
 	}

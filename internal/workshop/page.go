@@ -161,6 +161,8 @@ type Request struct {
 	Phone  string `json:"phone"`
 	Places int    `json:"places"`
 	Note   string `json:"note"`
+	// Warning says the guest read an older copy of the page than the class now is.
+	Warning string `json:"warning"`
 }
 
 var classCode = regexp.MustCompile(`\[(C-[0-9]+)\]`)
@@ -169,6 +171,7 @@ var classCode = regexp.MustCompile(`\[(C-[0-9]+)\]`)
 // been cut short rather than guessing.
 func (b *Book) ReadRequest(msg string) (Request, error) {
 	var q Request
+	var starts string
 	if len(msg) > 5000 {
 		return q, errors.New("that message is too long to be a booking request")
 	}
@@ -192,13 +195,19 @@ func (b *Book) ReadRequest(msg string) (Request, error) {
 			q.Places, _ = strconv.Atoi(value)
 		case "note":
 			q.Note = value
+		case "starts":
+			starts = value
 		}
 	}
 	if q.RunID == "" || q.Name == "" || q.Places < 1 {
 		return q, errors.New("this does not read as a request from your booking page: it needs a class code such as [C-1], a name and a number of places. Type the booking in by hand")
 	}
-	if _, err := b.run(q.RunID); err != nil {
+	r, err := b.run(q.RunID)
+	if err != nil {
 		return q, err
+	}
+	if starts != "" && starts != r.Sessions[0].String() {
+		q.Warning = fmt.Sprintf("The guest's copy of your page said this class starts %s. It now starts %s. Tell them the new date before you take a deposit.", starts, r.Sessions[0])
 	}
 	return q, nil
 }

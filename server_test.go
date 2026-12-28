@@ -132,7 +132,10 @@ func TestSecondCopyCannotOverwrite(t *testing.T) {
 
 func TestDamagedFileIsNotReplaced(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "x-data.json")
-	for _, bad := range []string{`{"version":1,"book`, `{}`, `{"version":2}`, ``} {
+	// The last two read as JSON but would crash the screen or let a class overbook.
+	for _, bad := range []string{`{"version":1,"book`, `{}`, `{"version":2}`, ``,
+		`{"version":1,"settings":{"market":"IN"},"classes":[{"id":"C-1","sessions":[],"cap":8}]}`,
+		`{"version":1,"settings":{"market":"IN"},"classes":[{"id":"C-1","sessions":[{"date":"2027-01-09","start":"10:00","end":"13:00"}],"cap":8}],"bookings":[{"id":"B-1","classId":"C-1","places":-50,"state":"active"}]}`} {
 		if err := os.WriteFile(path, []byte(bad), 0o600); err != nil {
 			t.Fatal(err)
 		}

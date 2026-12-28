@@ -40,7 +40,10 @@ func OpenStore(path string) (*Store, error) {
 	if err != nil {
 		return nil, fmt.Errorf("could not read the data file: %w", err)
 	}
-	if s.book, err = decodeBook(raw); err != nil {
+	if s.book, err = decodeBook(raw); err == nil {
+		err = s.book.Check()
+	}
+	if err != nil {
 		return nil, fmt.Errorf("the data file %s cannot be used: %w", absolute, err)
 	}
 	s.raw = raw

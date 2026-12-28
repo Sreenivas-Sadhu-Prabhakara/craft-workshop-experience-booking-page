@@ -1,6 +1,9 @@
 package workshop
 
-import "fmt"
+import (
+	"fmt"
+	"slices"
+)
 
 // KitItem is one material or tool each guest uses up. The pack size and the
 // amount per person are in the same unit, held in thousandths, so "10 kg" is
@@ -108,11 +111,11 @@ func (w Workshop) price(m Market) Pricing {
 
 	t := Terms{Price: p.Price, Kit: p.Kit, Fixed: p.Fixed, TaxBps: w.TaxBps}
 	p.BreakEven = t.breakEven()
-	last := 0
-	for _, n := range []int{1, p.BreakEven - 1, p.BreakEven, w.Planned, w.Cap} {
-		if n > last && n <= w.Cap {
+	sizes := []int{1, p.BreakEven - 1, p.BreakEven, w.Planned, w.Cap}
+	slices.Sort(sizes) // the planned group may sit below break-even and must still show
+	for _, n := range slices.Compact(sizes) {
+		if n >= 1 && n <= w.Cap {
 			p.Outcomes = append(p.Outcomes, Outcome{n, t.result(n)})
-			last = n
 		}
 	}
 

@@ -177,7 +177,7 @@
           current = draft.classId;
           unfolded["add" + current] = true;
           draw();
-          flash("Request read. Check it below, then add the booking. Nothing is booked yet.");
+          flash(draft.warning || "Request read. Check it below, then add the booking. Nothing is booked yet.", !!draft.warning);
         }).catch(function (e) { flash(e.message, true); });
       }, "Read the request", field("The guest's message", h("textarea", { name: "text", rows: 6 })))));
   }
@@ -286,6 +286,7 @@
         });
     };
     var f = form(function (e) { add(e, false); }, "Hold the places",
+      d.warning ? h("p", { class: "warnline" }, d.warning) : null,
       d.note ? h("p", { class: "note" }, "The guest wrote: " + d.note) : null,
       h("div", { class: "grid" }, field("Name", input("name", d.name, { maxlength: 120 })),
         field("Phone", input("phone", d.phone, { type: "tel", maxlength: 24 }), "+ and country code if from abroad"),
@@ -376,12 +377,13 @@
     var undone = {};
     k.payments.forEach(function (p) { if (p.reverses) { undone[p.reverses] = p.id; } });
     var names = { received: "Received", refund: "Refunded", reversal: "Correction" };
-    var table = k.payments.length ? h("div", { class: "tablewrap", tabindex: "0", role: "region", "aria-label": "Payments for " + k.id }, h("table", { class: "breakdown" },
+    // On a phone each row stacks with its labels (data-label), so no amount is cut mid-digit.
+    var table = k.payments.length ? h("div", { class: "tablewrap", tabindex: "0", role: "region", "aria-label": "Payments for " + k.id }, h("table", { class: "breakdown pays" },
       h("thead", {}, h("tr", {}, ["Entry", "Date paid", "What", "How"].map(function (x) { return h("th", {}, x); }), h("th", { class: "num" }, "Amount"), h("th", {}, "Recorded"), h("th", {}, "Correct it"))),
       h("tbody", {}, k.payments.map(function (p) {
-        return h("tr", {}, h("td", {}, p.id), h("td", {}, p.date), h("td", {}, names[p.kind] + (p.reverses ? " of " + p.reverses : "") + (undone[p.id] ? ", reversed by " + undone[p.id] : "")),
-          h("td", {}, p.method + (p.ref ? " " + p.ref : "")), h("td", { class: "num" }, money(p.amountMinor)), h("td", {}, p.recordedAt.slice(0, 16).replace("T", " ")),
-          h("td", {}, p.kind === "reversal" || undone[p.id] ? "" : button("Entered by mistake", function () {
+        return h("tr", {}, h("td", { "data-label": "Entry" }, p.id), h("td", { "data-label": "Date paid" }, p.date), h("td", { "data-label": "What" }, names[p.kind] + (p.reverses ? " of " + p.reverses : "") + (undone[p.id] ? ", reversed by " + undone[p.id] : "")),
+          h("td", { "data-label": "How" }, p.method + (p.ref ? " " + p.ref : "")), h("td", { class: "num", "data-label": "Amount" }, money(p.amountMinor)), h("td", { "data-label": "Recorded" }, p.recordedAt.slice(0, 16).replace("T", " ")),
+          h("td", { "data-label": "Correct it" }, p.kind === "reversal" || undone[p.id] ? "" : button("Entered by mistake", function () {
             if (window.confirm("Reverse entry " + p.id + "? Use this only for a typing mistake. It does not send money back.")) { change("payment/reverse", { id: p.id }, "Entry reversed."); }
           })));
       })))) : null;

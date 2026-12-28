@@ -69,7 +69,13 @@ img.qr { width: 200px; height: 200px; display: block; margin: 10px 0; background
   .session .field:first-child { grid-column: 1 / -1; }
   .session .btn { grid-column: 1 / -1; justify-self: start; }
   .todo li { align-items: flex-start; flex-direction: column; gap: 8px; }
+  table.pays thead { display: none; }
+  table.pays tr { display: block; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  table.pays td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 3px 0; text-align: right; }
+  table.pays td::before { content: attr(data-label); color: var(--ink-3); text-align: left; }
+  table.pays td:empty { display: none; }
 }
+.breakdown td.num { white-space: nowrap; }
 
 @media print {
   body.roster main, body.roster .foot, body.roster .topbar { display: none; }

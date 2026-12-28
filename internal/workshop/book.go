@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode"
 )
 
 // Dates are "2027-01-31" and times "09:30", local to the studio, so they sort
@@ -158,6 +159,44 @@ type PageRecord struct {
 // New is an empty book.
 func New() *Book {
 	return &Book{Version: 1, Settings: Settings{Market: India, HoldDays: 2}}
+}
+
+// Check refuses a file that reads as JSON but breaks what the rest of the code
+// relies on: a class with no session, a party of no one, a negative amount or an
+// entry pointing at nothing. Opening such a file would crash the screen or
+// count places wrongly, so it is refused instead.
+func (b *Book) Check() error {
+	if b.Settings.Market != India && b.Settings.Market != Philippines {
+		return fmt.Errorf("settings: unknown country %q", b.Settings.Market)
+	}
+	for _, r := range b.Runs {
+		if len(r.Sessions) == 0 || r.Cap < 1 {
+			return fmt.Errorf("class %s has no session or no places", r.ID)
+		}
+	}
+	for _, k := range b.Bookings {
+		if _, err := b.run(k.RunID); err != nil || k.Places < 1 || k.Price < 0 || k.Deposit < 0 ||
+			!slices.Contains([]string{stateActive, stateWaitlist, stateCancelled}, k.State) {
+			return fmt.Errorf("booking %s is damaged", k.ID)
+		}
+	}
+	for _, p := range b.Payments {
+		if _, err := b.booking(p.BookingID); err != nil || p.Amount <= 0 || !slices.Contains([]string{"received", "refund", "reversal"}, p.Kind) {
+			return fmt.Errorf("payment %s is damaged", p.ID)
+		}
+	}
+	return nil
+}
+
+// fold is a name with case, spaces and punctuation removed, so "Asha Rao" and
+// "asha  rao." are seen as the same guest.
+func fold(s string) string {
+	return strings.Map(func(r rune) rune {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) || unicode.Is(unicode.M, r) {
+			return unicode.ToLower(r)
+		}
+		return -1
+	}, s)
 }
 
 // Confirm is a question the maker has to answer before a change goes through.
